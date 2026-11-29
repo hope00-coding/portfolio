@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Umut Mengü Akbudak · Data, designed</title>
+<meta name="description" content="Umut Mengü Akbudak: data engineer and analyst who also designs interfaces and cares about marketing. Software Engineering, EMU, 2027.">
+<meta property="og:title" content="Umut Mengü Akbudak · Data, designed">
+<meta property="og:description" content="Data pipelines, the screens they end up on, and the story that sells them.">
+<meta property="og:image" content="https://hope00-coding.github.io/portfolio/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#06070a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js" crossorigin>
+<style>
+:root{--ink:#06070a;--ink2:#0d0f15;--bone:#ece6da;--dim:#8d8a83;--line:rgba(236,230,218,.14);--lime:#d4ff3a;--ice:#8fd3ff;--coral:#ff6a3d;
+--disp:'Bricolage Grotesque',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--ser:'Instrument Serif',Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink);color:var(--bone);-webkit-text-size-adjust:100%}
+body{background:var(--ink);font-family:var(--disp);font-size:17px;line-height:1.55;overflow-x:hidden}
+::selection{background:var(--lime);color:var(--ink)}
+a{color:inherit}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
+.vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(6,7,10,.75) 100%)}
+.topbar{position:fixed;left:0;right:0;top:0;height:64px;z-index:4;pointer-events:none;background:linear-gradient(180deg,rgba(6,7,10,.92),rgba(6,7,10,0))}
+.scan{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.05;background:repeating-linear-gradient(0deg,#fff 0 1px,transparent 1px 3px)}
+html[lang=tr] [data-l=en],html[lang=en] [data-l=tr]{display:none}
+.hud{position:fixed;z-index:5;pointer-events:none;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.hud a,.hud button{pointer-events:auto}
+.hud-tl{top:20px;left:24px;display:flex;gap:14px;align-items:center}
+.logo{font-family:var(--disp);font-weight:800;font-size:18px;letter-spacing:-.02em;color:var(--bone);text-decoration:none;text-transform:none}
+.logo i{font-family:var(--ser);font-weight:400;color:var(--lime)}
+.hud-tr{top:16px;right:24px;display:flex;gap:8px}
+.pill{font:inherit;color:var(--bone);background:rgba(6,7,10,.6);border:1px solid var(--line);border-radius:99px;padding:8px 14px;cursor:pointer;text-decoration:none;transition:border-color .2s,color .2s}
+.pill:hover{border-color:var(--lime);color:var(--lime)}
+.hud-bl{bottom:20px;left:24px}
+.hud-bl b{color:var(--lime);font-weight:600}
+.hud-br{bottom:20px;right:24px;text-align:right}
+.rail{position:fixed;z-index:5;left:24px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px}
+.rail a{display:block;width:18px;height:2px;background:var(--line);transition:width .3s,background .3s}
+.rail a.on{width:34px;background:var(--lime)}
+.corner{position:fixed;z-index:4;width:22px;height:22px;pointer-events:none;border-color:rgba(236,230,218,.35);border-style:solid}
+.c1{top:56px;left:12px;border-width:1px 0 0 1px}.c2{top:56px;right:12px;border-width:1px 1px 0 0}.c3{bottom:48px;left:12px;border-width:0 0 1px 1px}.c4{bottom:48px;right:12px;border-width:0 1px 1px 0}
+main{position:relative;z-index:2}
+section{min-height:100vh;padding:120px 8vw 100px 12vw;display:flex;flex-direction:column;justify-content:center;position:relative}
+.col{max-width:560px}
+.k{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);margin-bottom:22px;display:flex;gap:12px;align-items:center}
+.k:before{content:"";width:28px;height:1px;background:currentColor}
+h2{font-weight:800;font-size:clamp(40px,6.2vw,92px);line-height:.92;letter-spacing:-.045em;margin-bottom:28px}
+h2 em,h1 em,.big em{font-family:var(--ser);font-weight:400;font-style:italic;letter-spacing:-.01em}
+.lead{font-size:clamp(18px,1.6vw,22px);line-height:1.45;color:#d8d2c6;max-width:34em}
+#s0{padding-top:90px;justify-content:flex-end;padding-bottom:13vh}
+h1{font-weight:800;font-size:clamp(56px,11.2vw,190px);line-height:.82;letter-spacing:-.06em;text-transform:uppercase}
+h1 .o{color:transparent;-webkit-text-stroke:1.5px var(--bone)}
+h1 .sub{display:block;font-family:var(--ser);text-transform:none;font-weight:400;letter-spacing:-.02em;color:var(--lime);font-size:.36em;margin:.25em 0 .1em .05em}
+.hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-top:36px;flex-wrap:wrap}
+.hero-row .lead{max-width:30em}
+.tri{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.tag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:7px 12px;border:1px solid var(--line);border-radius:99px;display:inline-flex;gap:8px;align-items:center}
+.tag:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c,var(--lime))}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:15px 22px;border-radius:99px;border:1px solid var(--bone);color:var(--bone);transition:background .2s,color .2s,transform .2s;display:inline-flex;gap:10px;align-items:center}
+.btn:hover{transform:translateY(-2px)}
+.btn.fill{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+.btn:not(.fill):hover{background:var(--bone);color:var(--ink)}
+.layers{margin-top:44px;display:grid;gap:10px;max-width:560px}
+.layer{display:grid;grid-template-columns:92px 1fr;gap:16px;align-items:baseline;padding:16px 0;border-top:1px solid var(--line)}
+.layer b{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+.layer span{color:#cfc9bd}
+.layer small{display:block;font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.06em;margin-top:4px}
+.log{margin-top:40px;max-width:620px}
+.entry{display:grid;grid-template-columns:120px 1fr;gap:20px;padding:22px 0;border-top:1px solid var(--line)}
+.entry .when{font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.08em;text-transform:uppercase;padding-top:5px}
+.entry h3{font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.entry h3 small{display:block;font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:var(--lime);margin-top:5px}
+.entry p{color:#c9c3b8;margin-top:8px;font-size:16px}
+.stat{float:right;font-family:var(--ser);font-style:italic;font-size:54px;line-height:.9;color:var(--lime);margin:0 0 6px 16px}
+#s3 .col{max-width:none}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:40px;max-width:900px}
+.card{position:relative;padding:26px 24px 22px;border:1px solid var(--line);border-radius:4px;background:linear-gradient(160deg,rgba(13,15,21,.92),rgba(6,7,10,.82));overflow:hidden;transition:border-color .3s,transform .3s;text-decoration:none;display:flex;flex-direction:column;min-height:250px}
+.card:hover{border-color:var(--c,var(--lime));transform:translateY(-4px)}
+.card .n{font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.12em;display:flex;justify-content:space-between}
+.card .n i{font-style:normal;color:var(--c,var(--lime))}
+.card h3{font-size:30px;font-weight:800;letter-spacing:-.035em;line-height:1;margin:18px 0 10px}
+.card p{color:#c9c3b8;font-size:15px;flex:1}
+.card .st{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--dim);margin-top:16px;text-transform:uppercase}
+.card .go{position:absolute;right:20px;bottom:18px;font-family:var(--mono);font-size:16px;color:var(--c,var(--lime));transition:transform .3s}
+.card:hover .go{transform:translate(4px,-4px)}
+.card:after{content:"";position:absolute;left:0;top:0;height:2px;width:0;background:var(--c,var(--lime));transition:width .5s}
+.card:hover:after{width:100%}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:44px;max-width:860px}
+.duo h4{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;margin-bottom:6px;display:flex;gap:10px;align-items:center}
+.duo h4:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
+.duo ul{list-style:none}
+.duo li{padding:14px 0;border-top:1px solid var(--line);color:#cfc9bd;font-size:16px}
+.duo li b{color:var(--bone);font-weight:600;display:block}
+#s5{align-items:center;text-align:center;padding-left:8vw}
+#s5 .col{max-width:860px;display:flex;flex-direction:column;align-items:center}
+#s5 .k:before{display:none}
+.big{font-weight:800;font-size:clamp(44px,7.4vw,120px);line-height:.9;letter-spacing:-.05em;margin-bottom:26px}
+.mail{font-family:var(--ser);font-style:italic;font-size:clamp(22px,3.2vw,44px);color:var(--lime);text-decoration:none;border-bottom:1px solid rgba(212,255,58,.35);margin:10px 0 34px;word-break:break-all}
+.mail:hover{border-color:var(--lime)}
+#s5 .cta{justify-content:center}
+.avail{margin-top:30px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);display:flex;gap:10px;align-items:center}
+.dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 rgba(212,255,58,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(212,255,58,0)}100%{box-shadow:0 0 0 0 rgba(212,255,58,0)}}
+footer{position:relative;z-index:2;padding:30px 8vw 40px 12vw;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);border-top:1px solid var(--line);background:var(--ink)}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+@media (max-width:860px){
+ body{font-size:16px}
+ section{padding:96px 16px 72px;min-height:auto}
+ #s0{min-height:100svh;padding-bottom:90px}
+ .rail,.corner,.hud-br{display:none}
+ .hud-tl{top:16px;left:16px}.hud-tr{top:12px;right:16px}.hud-bl{left:16px;bottom:14px}
+ .col{background:linear-gradient(180deg,rgba(6,7,10,0),rgba(6,7,10,.55) 12%,rgba(6,7,10,.55) 88%,rgba(6,7,10,0))}
+ .grid,.duo{grid-template-columns:1fr}
+ .entry{grid-template-columns:1fr;gap:6px}
+ .layer{grid-template-columns:72px 1fr}
+ .stat{font-size:44px}
+ .card{min-height:0}
+ h1 .o{-webkit-text-stroke-width:1px}
+ footer{padding:24px 16px 40px}
+ #s5{padding:120px 16px}
+}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.dot{animation:none}.card,.btn{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="vignette"></div><div class="topbar"></div><div class="scan"></div>
+<div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div>
+
+<div class="hud hud-tl"><a class="logo" href="#s0">umut<i>/</i>akbudak</a></div>
+<div class="hud hud-tr">
+  <button class="pill" id="lang" aria-label="Switch language">TR</button>
+  <a class="pill cvl" href="Umut_Mengu_Akbudak_CV_EN.pdf" data-l="en" target="_blank" rel="noopener">CV ↓</a>
+  <a class="pill cvl" href="Umut_Mengu_Akbudak_CV_TR.pdf" data-l="tr" target="_blank" rel="noopener">CV ↓</a>
+</div>
+<div class="hud hud-bl"><b id="sec">00</b> / 05 &nbsp;·&nbsp; <span id="secname">RAW CLOUD</span></div>
+<div class="hud hud-br"><span id="pts">0</span> pts · 1 draw call · <span id="fps">--</span> fps<br>35.12°N 33.94°E · Famagusta</div>
+<nav class="rail" aria-label="Sections"><a href="#s0" class="on" aria-label="Intro"></a><a href="#s1" aria-label="Approach"></a><a href="#s2" aria-label="Experience"></a><a href="#s3" aria-label="Projects"></a><a href="#s4" aria-label="Design and marketing"></a><a href="#s5" aria-label="Contact"></a></nav>
+
+<main>
+<section id="s0" data-name="RAW CLOUD">
+  <p class="k rv"><span data-l="en">Portfolio · Software Engineering, EMU · 2027</span><span data-l="tr">Portfolyo · Yazılım Mühendisliği, DAÜ · 2027</span></p>
+  <h1 class="rv d1">Umut<br><span class="o">Mengü</span><br>Akbudak<span class="sub" data-l="en">data, designed.</span><span class="sub" data-l="tr">tasarlanmış veri.</span></h1>
+  <div class="hero-row">
+    <div>
+      <p class="lead rv d2" data-l="en">I build data pipelines, design the screens they end up on, and care a lot about whether anyone actually uses them.</p>
+      <p class="lead rv d2" data-l="tr">Veri akışlarını kurarım, sonuçların göründüğü ekranları tasarlarım ve insanların onları gerçekten kullanıp kullanmadığını çok önemserim.</p>
+      <div class="tri rv d3"><span class="tag">Data engineering</span><span class="tag" style="--c:var(--ice)">Interface design</span><span class="tag" style="--c:var(--coral)">Digital marketing</span></div>
+    </div>
+    <div class="cta rv d3">
+      <a class="btn fill" href="#s1"><span data-l="en">Enter the dataspace</span><span data-l="tr">Veri uzayına gir</span> ↓</a>
+    </div>
+  </div>
+</section>
+
+<section id="s1" data-name="BRONZE · SILVER · GOLD">
+  <div class="col">
+    <p class="k rv">01 — Raw → refined</p>
+    <h2 class="rv d1" data-l="en">Messy in.<br><em>Decisions</em> out.</h2>
+    <h2 class="rv d1" data-l="tr">Dağınık girer.<br><em>Karar</em> çıkar.</h2>
+    <p class="lead rv d2" data-l="en">Data rarely arrives clean. Duplicate rows, PDFs nobody can search, five spreadsheets with five versions of the truth. My work is the layers in between: each one a little cleaner, until the answer is obvious.</p>
+    <p class="lead rv d2" data-l="tr">Veri nadiren temiz gelir. Tekrarlanan satırlar, kimsenin arayamadığı PDF'ler, beş farklı doğruyu anlatan beş tablo. Benim işim aradaki katmanlar: her biri biraz daha temiz, ta ki cevap kendini gösterene kadar.</p>
+    <div class="layers">
+      <div class="layer rv"><b style="color:#d39a62">Bronze</b><span>Python · Apache Airflow · REST APIs · OpenCV<small data-l="en">ingest whatever shows up</small><small data-l="tr">gelen her şeyi al</small></span></div>
+      <div class="layer rv d1"><b style="color:#c9d1d9">Silver</b><span>SQL · PostgreSQL · dbt · DuckDB · data quality tests<small data-l="en">clean, model, test</small><small data-l="tr">temizle, modelle, test et</small></span></div>
+      <div class="layer rv d2"><b style="color:#e8c547">Gold</b><span>Power BI · FastAPI · React · Streamlit<small data-l="en">serve it to humans</small><small data-l="tr">insanlara sun</small></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="s2" data-name="FIELD LOG">
+  <div class="col">
+    <p class="k rv">02 — Field log</p>
+    <h2 class="rv d1" data-l="en">Four internships,<br><em>four</em> industries.</h2>
+    <h2 class="rv d1" data-l="tr">Dört staj,<br><em>dört</em> sektör.</h2>
+    <div class="log">
+      <div class="entry rv"><div class="when">May–Jul 2026</div><div><h3>Microsoft CSU Türkiye<small>Data Engineering Intern</small></h3>
+        <p data-l="en">Built a local RAG pipeline on Foundry Local: ingestion, chunking, embeddings, SQLite, retrieval. Internal documents could be queried without anything leaving the machine.</p>
+        <p data-l="tr">Foundry Local üzerinde yerel bir RAG akışı kurdum: belge alımı, parçalama, embedding, SQLite, retrieval. Kurum içi belgeler hiçbir veri dışarı çıkmadan sorgulanabilir hâle geldi.</p></div></div>
+      <div class="entry rv"><div class="when">Mar–Apr 2026</div><div><h3><span class="stat">−70%</span>Arch of Sigma<small>Data Analysis Intern</small></h3>
+        <p data-l="en">Merged ingestion, cleaning, transformation and reporting into one Python pipeline for predictive modelling, cutting repetitive manual data prep by 70%.</p>
+        <p data-l="tr">Tahmine dayalı modelleme için alım, temizleme, dönüşüm ve raporlamayı tek bir Python akışında birleştirdim; tekrarlayan manuel veri hazırlığı %70 azaldı.</p></div></div>
+      <div class="entry rv"><div class="when">Jun–Oct 2025</div><div><h3>Metrosan<small>Software Engineering Intern</small></h3>
+        <p data-l="en">A camera that measures parts, classifies them in real time and writes the quality report itself. Plus pressure sensor → Arduino → Python, so strength tests became comparable data.</p>
+        <p data-l="tr">Parçaları ölçen, anlık sınıflandıran ve kalite raporunu kendisi yazan bir kamera sistemi. Ayrıca basınç sensörü → Arduino → Python ile dayanım testleri karşılaştırılabilir veriye dönüştü.</p></div></div>
+      <div class="entry rv"><div class="when">Aug–Sep 2025</div><div><h3>FLO<small>Software Development Intern</small></h3>
+        <p data-l="en">Brought Blender-made 3D shoe models into a React interface for digital product display and sales tracking.</p>
+        <p data-l="tr">Blender'da hazırlanmış 3B ayakkabı modellerini dijital ürün gösterimi ve satış takibi için React arayüzüne taşıdım.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="s3" data-name="BUILDS">
+  <div class="col">
+    <p class="k rv">03 — Builds</p>
+    <h2 class="rv d1" data-l="en">Things I made<br><em>that run.</em></h2>
+    <h2 class="rv d1" data-l="tr">Yaptığım ve<br><em>çalışan</em> işler.</h2>
+    <div class="grid">
+      <a class="card rv" href="https://github.com/hope00-coding/AI-Portfolio-Management-App-" target="_blank" rel="noopener"><div class="n">P/01 <i data-l="en">graduation project · ongoing</i><i data-l="tr">bitirme projesi · sürüyor</i></div><h3>VaultIQ</h3>
+        <p data-l="en">AI-assisted portfolio management. Daily TEFAS fund sync, a relational model feeding FinBERT sentiment and LSTM forecasts, and portfolio, benchmark and sentiment dashboards.</p>
+        <p data-l="tr">Yapay zekâ destekli portföy yönetimi. Günlük TEFAS fon senkronu, FinBERT duygu analizi ve LSTM tahminlerini besleyen ilişkisel model, portföy, kıyas ve duygu panelleri.</p>
+        <div class="st">FastAPI · PostgreSQL · SQLAlchemy · React · TypeScript</div><span class="go">↗</span></a>
+      <a class="card rv d1" style="--c:var(--ice)" href="https://github.com/hope00-coding/Microsoft---Azure-Foundry-Local-LLM" target="_blank" rel="noopener"><div class="n">P/02 <i>offline AI</i></div><h3 data-l="en">Local RAG Assistant</h3><h3 data-l="tr">Yerel RAG Asistanı</h3>
+        <p data-l="en">Ask questions to your PDFs with no internet. Chunking, qwen3 embeddings, a SQLite vector store, cosine retrieval and phi-3.5-mini answers in a Streamlit chat.</p>
+        <p data-l="tr">PDF'lerine internetsiz soru sor. Parçalama, qwen3 embedding, SQLite vektör deposu, kosinüs benzerliğiyle arama ve Streamlit sohbetinde phi-3.5-mini cevapları.</p>
+        <div class="st">Python · Foundry Local · SQLite · Streamlit</div><span class="go">↗</span></a>
+      <a class="card rv" style="--c:#7be0a8" href="https://github.com/hope00-coding" target="_blank" rel="noopener"><div class="n">P/03 <i>B2B</i></div><h3 data-l="en">Carbon &amp; ESG Panel</h3><h3 data-l="tr">Karbon ve ESG Paneli</h3>
+        <p data-l="en">A B2B dashboard that turns emissions and ESG data into a panel a sustainability team can read in one glance.</p>
+        <p data-l="tr">Emisyon ve ESG verisini, sürdürülebilirlik ekibinin tek bakışta okuyabileceği bir B2B paneline dönüştürür.</p>
+        <div class="st">Dashboard · Data modelling</div><span class="go">↗</span></a>
+      <a class="card rv d1" style="--c:var(--coral)" href="https://hope00-coding.github.io/ajans-labs/" target="_blank" rel="noopener"><div class="n">P/04 <i>live site</i></div><h3>The Fuel Agency</h3>
+        <p data-l="en">A 3D agency website built with React Three Fiber. Where my design side gets loud.</p>
+        <p data-l="tr">React Three Fiber ile yapılmış 3B bir ajans sitesi. Tasarım tarafımın sesini yükselttiği yer.</p>
+        <div class="st">React · Three.js · R3F</div><span class="go">↗</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="s4" data-name="THE OTHER HALF">
+  <div class="col">
+    <p class="k rv" style="color:var(--coral)">04 — The other half</p>
+    <h2 class="rv d1" data-l="en">Data is half the job.<br>The rest is making<br>people <em>care.</em></h2>
+    <h2 class="rv d1" data-l="tr">Veri işin yarısı.<br>Kalanı insanları<br><em>ilgilendirmek.</em></h2>
+    <p class="lead rv d2" data-l="en">A perfect dashboard nobody opens is a failed project. So I design for the person on the other side of the screen, and I like being in the room where the story gets sold.</p>
+    <p class="lead rv d2" data-l="tr">Kimsenin açmadığı kusursuz bir panel başarısız bir projedir. Bu yüzden ekranın öbür tarafındaki insan için tasarlarım ve hikâyenin anlatıldığı masada olmayı severim.</p>
+    <div class="duo">
+      <div class="rv"><h4 style="--c:var(--ice)">Design</h4><ul>
+        <li><b data-l="en">3D product display · FLO</b><b data-l="tr">3B ürün gösterimi · FLO</b><span data-l="en">Blender models inside a React shop interface.</span><span data-l="tr">React mağaza arayüzünde Blender modelleri.</span></li>
+        <li><b>The Fuel Agency</b><span data-l="en">A full 3D agency site, concept to launch.</span><span data-l="tr">Fikirden yayına tam bir 3B ajans sitesi.</span></li>
+        <li><b data-l="en">This page</b><b data-l="tr">Bu sayfa</b><span data-l="en">Hand-written WebGL. Every shape you saw is one particle system in one draw call.</span><span data-l="tr">Elle yazılmış WebGL. Gördüğün her şekil tek çizim çağrısındaki tek bir parçacık sistemi.</span></li>
+      </ul></div>
+      <div class="rv d1"><h4 style="--c:var(--coral)">Marketing &amp; people</h4><ul>
+        <li><b data-l="en">Corporate Relations Manager</b><b data-l="tr">Kurumsal İlişkiler Yöneticisi</b><span data-l="en">AI Developing Club, EMU. Bringing companies and students to the same table.</span><span data-l="tr">AI Developing Club, DAÜ. Şirketleri ve öğrencileri aynı masaya getirmek.</span></li>
+        <li><b data-l="en">Volunteer · Sanctuary of the Arts</b><b data-l="tr">Gönüllü · Sanctuary of the Arts</b><span>Florida, USA</span></li>
+        <li><b data-l="en">Data services for local businesses</b><b data-l="tr">Yerel işletmelere veri hizmeti</b><span data-l="en">Reporting panels, document assistants and websites for companies in North Cyprus. <a href="https://hope00-coding.github.io/" target="_blank" rel="noopener">See the offer ↗</a></span><span data-l="tr">KKTC'deki şirketler için raporlama panelleri, belge asistanları ve web siteleri. <a href="https://hope00-coding.github.io/" target="_blank" rel="noopener">Teklife bak ↗</a></span></li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="s5" data-name="EXIT PORTAL">
+  <div class="col">
+    <p class="k rv">05 — Exit portal</p>
+    <p class="big rv d1" data-l="en">Got data nobody<br><em>looks at?</em></p>
+    <p class="big rv d1" data-l="tr">Kimsenin bakmadığı<br><em>verin mi var?</em></p>
+    <a class="mail rv d2" href="https://www.linkedin.com/in/umutmenguakbudak" target="_blank" rel="noopener">linkedin.com/in/umutmenguakbudak</a>
+    <div class="cta rv d3">
+      <a class="btn fill" href="https://www.linkedin.com/in/umutmenguakbudak" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn" href="https://github.com/hope00-coding" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn cvl" href="Umut_Mengu_Akbudak_CV_EN.pdf" target="_blank" rel="noopener">CV · EN</a>
+      <a class="btn cvl" href="Umut_Mengu_Akbudak_CV_TR.pdf" target="_blank" rel="noopener">CV · TR</a>
+    </div>
+    <p class="avail rv"><span class="dot"></span><span data-l="en">Open to data analyst / data engineer roles · North Cyprus, Ankara, remote · graduating Feb 2027</span><span data-l="tr">Veri analisti / veri mühendisi rollerine açığım · KKTC, Ankara, uzaktan · Şubat 2027 mezun</span></p>
+  </div>
+</section>
+</main>
+<footer><span>© 2026 Umut Mengü Akbudak</span><span data-l="en">Built by hand with three.js · no templates</span><span data-l="tr">three.js ile elle yazıldı · şablon yok</span></footer>
+
+<script>
+(function(){var h=document.documentElement,b=document.getElementById('lang'),s;try{s=localStorage.getItem('lang')}catch(e){}
+if(!s){s=(navigator.language||'').toLowerCase().indexOf('tr')===0?'tr':'en'}
+function set(l){h.lang=l;b.textContent=l==='tr'?'EN':'TR';try{localStorage.setItem('lang',l)}catch(e){}}
+set(s);b.onclick=function(){set(h.lang==='tr'?'en':'tr');window.dispatchEvent(new Event('resize'))}})();
+document.querySelectorAll('.cvl').forEach(function(a){fetch(a.getAttribute('href'),{method:'HEAD'}).then(function(r){if(!r.ok)a.remove()}).catch(function(){})});
+(function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el)})})();
+</script>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js';
+const canvas=document.getElementById('gl');
+const mobile=matchMedia('(max-width:860px)').matches||matchMedia('(pointer:coarse)').matches;
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const renderer=new THREE.WebGLRenderer({canvas,antialias:false,alpha:false,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.25:1.6));
+renderer.setClearColor(0x06070a,1);
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(50,1,.1,100);
+const N=mobile?3200:7200;
+document.getElementById('pts').textContent=N.toLocaleString('en');
+let seed=7;const R=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
+const S=6,shapes=[...Array(S)].map(()=>new Float32Array(N*3));
+const rnd=new Float32Array(N*4);
+const TAU=Math.PI*2;
+for(let i=0;i<N;i++){
+  const t=i/N,r1=R(),r2=R(),r3=R(),r4=R();
+  const tr=r4<.6?0:(r4<.8?1:2);
+  rnd.set([r1,0.6+r2*1.4,tr,r3],i*4);
+  let x,y,z,k=i*3;
+  { const ph=Math.acos(1-2*(i+.5)/N),th=Math.PI*(1+Math.sqrt(5))*i;
+    const rr=r3<.82?2.3+(r1-.5)*.25:1+r2*3.2;
+    shapes[0].set([rr*Math.sin(ph)*Math.cos(th),rr*Math.cos(ph),rr*Math.sin(ph)*Math.sin(th)],k)}
+  { const L=i%3; y=(L-1)*1.35;
+    if(L===0){const a=r1*TAU,d=Math.sqrt(r2)*2.4;x=Math.cos(a)*d;z=Math.sin(a)*d;y+=(r3-.5)*.35}
+    else if(L===1){const ring=Math.floor(r2*6)+1,a=r1*TAU;x=Math.cos(a)*ring*.38;z=Math.sin(a)*ring*.38}
+    else{const g=Math.floor(Math.sqrt(N/3)),j=Math.floor(i/3),gx=j%g,gz=Math.floor(j/g)%g;x=(gx/g-.5)*4.2;z=(gz/g-.5)*4.2;if(x*x+z*z>4.6){x*=.6;z*=.6}}
+    shapes[1].set([x,y,z],k)}
+  { const s=t*8-4,a=t*TAU*5+(i%2)*Math.PI,rr=.9+(r3<.15?r1*.6:0);
+    shapes[2].set([s*.62,Math.cos(a)*rr,Math.sin(a)*rr],k);
+    if(r4>.93){shapes[2].set([s*.62,(r1-.5)*.1,(r2-.5)*.1],k)} }
+  { const G=9,c=i%(G*G),gx=c%G,gz=Math.floor(c/G);
+    const h=.25+Math.abs(Math.sin(gx*.9+1.3)*Math.cos(gz*.7)+.45*Math.sin(gx*.3+gz*.5))*2.6;
+    const side=Math.floor(r1*5),u=r2-.5,v=r3,w=.36;
+    x=(gx-(G-1)/2)*.52;z=(gz-(G-1)/2)*.52;y=-1.8;
+    if(side===4){x+=u*w;z+=(r4-.5)*w;y+=h}else if(side<2){x+=(side?1:-1)*w/2;z+=u*w;y+=v*h}else{z+=(side===2?1:-1)*w/2;x+=u*w;y+=v*h}
+    shapes[3].set([x,y,z],k)}
+  { const f=Math.pow(t,.8),a=t*TAU*14+r1*.4,rr=.25+(1-f)*2.5+(r2-.5)*.12;
+    shapes[4].set([Math.cos(a)*rr,2.3-f*4.6,Math.sin(a)*rr],k)}
+  { const a=r1*TAU,b=r2*TAU;
+    if(r3<.72){const tube=.22+r4*.08;x=(3.3+tube*Math.cos(b))*Math.cos(a);y=(3.3+tube*Math.cos(b))*Math.sin(a);z=tube*Math.sin(b)}
+    else{const rr=.4+r4*2.0;x=Math.cos(a)*rr;y=Math.sin(a)*rr;z=-r2*14}
+    shapes[5].set([x,y,z],k)}
+}
+const geo=new THREE.BufferGeometry();
+for(let s=0;s<S;s++)geo.setAttribute('p'+s,new THREE.BufferAttribute(shapes[s],3));
+geo.setAttribute('position',new THREE.BufferAttribute(shapes[0],3));
+geo.setAttribute('aR',new THREE.BufferAttribute(rnd,4));
+const U={uT:{value:0},uP:{value:0},uPix:{value:1},uMouse:{value:new THREE.Vector3(99,99,0)},uMotion:{value:reduce?0:1},uDim:{value:1}};
+const mat=new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+vertexShader:`
+attribute vec3 p0,p1,p2,p3,p4,p5;attribute vec4 aR;
+uniform float uT,uP,uPix,uMotion,uDim;uniform vec3 uMouse;
+varying vec3 vC;varying float vA;
+float w(float p,float i){return max(0.,1.-abs(p-i));}
+void main(){
+  float p=clamp(uP+(aR.x-.5)*.35*(1.-step(4.99,uP)),0.,5.);
+  float e=fract(p);e=e*e*(3.-2.*e);p=floor(p)+e;
+  vec3 pos=p0*w(p,0.)+p1*w(p,1.)+p2*w(p,2.)+p3*w(p,3.)+p4*w(p,4.)+p5*w(p,5.);
+  float tr=sin(fract(p)*3.14159);
+  pos+=uMotion*vec3(sin(uT*.6+aR.x*40.),cos(uT*.5+aR.w*40.),sin(uT*.7+aR.y*20.))*(.025+tr*.35);
+  vec3 d=pos-uMouse;float m=exp(-dot(d,d)*1.6);pos+=normalize(d+1e-4)*m*.6*uMotion;
+  vec4 mv=modelViewMatrix*vec4(pos,1.);
+  gl_Position=projectionMatrix*mv;
+  gl_PointSize=aR.y*uPix*(1.+m*1.5)*(24./ -mv.z);
+  vec3 lime=vec3(.83,1.,.23),ice=vec3(.56,.83,1.),coral=vec3(1.,.42,.24),bone=vec3(.93,.9,.85);
+  vec3 c=aR.z<.5?lime:(aR.z<1.5?ice:coral);
+  float s4=w(p,4.),s0=w(p,0.);
+  float hi=mix(1.,aR.z<.5?.35:1.6,s4);
+  c=mix(c,bone,.45*s0*step(.5,aR.w));
+  vC=c*hi*(1.+m*1.4)*uDim;vA=.55+.45*aR.w;
+}`,
+fragmentShader:`varying vec3 vC;varying float vA;
+void main(){vec2 q=gl_PointCoord-.5;float d=dot(q,q);if(d>.25)discard;float a=smoothstep(.25,.0,d);gl_FragColor=vec4(vC*a*vA*.9,1.);}`});
+const pts=new THREE.Points(geo,mat);pts.frustumCulled=false;
+const grp=new THREE.Group();grp.add(pts);scene.add(grp);
+const gmat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{uT:U.uT,uA:{value:.5}},
+vertexShader:`varying vec2 vU;varying float vD;void main(){vU=position.xy;vec4 mv=modelViewMatrix*vec4(position,1.);vD=-mv.z;gl_Position=projectionMatrix*mv;}`,
+fragmentShader:`varying vec2 vU;varying float vD;uniform float uT,uA;
+void main(){vec2 g=vU*.9;g.y+=uT*.35;vec2 f=abs(fract(g-.5)-.5)/fwidth(g);float l=1.-min(min(f.x,f.y),1.);
+float fade=smoothstep(26.,4.,vD)*smoothstep(1.,4.,vD);gl_FragColor=vec4(vec3(.83,1.,.23)*l*fade*uA*.5,l*fade*uA*.5);}`});
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(60,60,1,1),gmat);floor.rotation.x=-Math.PI/2;floor.position.y=-3.2;scene.add(floor);
+const secs=[...document.querySelectorAll('main section')];
+let anchors=[];
+function layout(){
+  const w=canvas.clientWidth,h=canvas.clientHeight,vh=innerHeight;
+  renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+  U.uPix.value=renderer.getPixelRatio()*h/900*(mobile?1.05:1);
+  const max=document.documentElement.scrollHeight-vh;
+  anchors=secs.map(s=>Math.min(Math.max(s.offsetTop+s.offsetHeight/2-vh/2,0),max));
+  anchors[0]=0;anchors[S-1]=max;
+}
+addEventListener('resize',layout,{passive:true});
+let sy=scrollY;addEventListener('scroll',()=>{sy=scrollY},{passive:true});
+function progress(y){for(let i=0;i<S-1;i++){if(y<=anchors[i+1]){const a=anchors[i],b=anchors[i+1];return i+(b>a?Math.min(Math.max((y-a)/(b-a),0),1):0)}}return S-1}
+const offX=mobile?[0,0,0,0,0,0]:[2.3,2.6,2.9,3.3,2.7,0];
+const offY=mobile?[2.9,.4,.2,.6,.2,0]:[.3,0,0,.6,0,0];
+const camZ=mobile?[10.5,11.5,12,12.5,11.5,10]:[8.6,9.4,9.6,10.4,9.4,8];
+const sc=mobile?[.68,.7,.55,.62,.7,.8]:[1,1,1,1,1,1];
+const tilt=[.15,.42,.15,.5,.2,0];
+const lerpArr=(a,p)=>{const i=Math.min(Math.floor(p),S-2),f=p-i,e=f*f*(3-2*f);return a[i]+(a[i+1]-a[i])*e};
+const mouse=new THREE.Vector2(9,9),mT=new THREE.Vector2(0,0);
+if(!mobile)addEventListener('pointermove',e=>{mouse.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);mT.copy(mouse)},{passive:true});
+const ray=new THREE.Raycaster(),plane=new THREE.Plane(new THREE.Vector3(0,0,1),0),hit=new THREE.Vector3(),inv=new THREE.Matrix4();
+const secEl=document.getElementById('sec'),nameEl=document.getElementById('secname'),fpsEl=document.getElementById('fps'),rail=[...document.querySelectorAll('.rail a')];
+let curSec=-1,P=0,last=performance.now(),acc=0,frames=0,rot=0,running=true;const par=new THREE.Vector2();
+document.addEventListener('visibilitychange',()=>{running=!document.hidden;if(running){last=performance.now();requestAnimationFrame(tick)}});
+function tick(now){
+  if(!running)return;
+  const dt=Math.min((now-last)/1000,.05);last=now;
+  acc+=dt;frames++;if(acc>.5){fpsEl.textContent=Math.round(frames/acc);acc=0;frames=0}
+  P+=(progress(sy)-P)*(reduce?1:Math.min(1,dt*5));
+  U.uP.value=P;if(mobile)U.uDim.value=1-.6*Math.min(1,Math.max(0,P-.3)*2);U.uT.value+=dt*(reduce?0:1);
+  const s=Math.round(P);if(s!==curSec){curSec=s;secEl.textContent='0'+s;nameEl.textContent=secs[s].dataset.name;rail.forEach((a,i)=>a.classList.toggle('on',i===s))}
+  if(!reduce)rot+=dt*.08*(1-Math.max(0,P-4));
+  par.lerp(mT,Math.min(1,dt*3));
+  cam.position.set(par.x*.5,par.y*.35+.2,lerpArr(camZ,P)-Math.max(0,P-4.6)*6);cam.lookAt(0,0,0);
+  grp.position.set(lerpArr(offX,P),lerpArr(offY,P),0);
+  grp.rotation.set(lerpArr(tilt,P),rot,0);
+  grp.scale.setScalar(lerpArr(sc,P));
+  gmat.uniforms.uA.value=.35+.65*Math.max(0,1-Math.abs(P-3))+.6*Math.max(0,P-4);
+  if(!mobile&&mouse.x<5){ray.setFromCamera(mouse,cam);grp.updateMatrixWorld();if(ray.ray.intersectPlane(plane,hit)){inv.copy(grp.matrixWorld).invert();U.uMouse.value.copy(hit.applyMatrix4(inv))}}
+  renderer.render(scene,cam);
+  requestAnimationFrame(tick);
+}
+layout();
+if(document.fonts)document.fonts.ready.then(layout);
+addEventListener('load',layout);
+P=progress(sy);requestAnimationFrame(tick);
+</script>
+</body>
+</html>
